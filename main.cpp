@@ -18,6 +18,7 @@ struct Song{
     int year;
 };
 
+//LinkedList Node
 struct Node{
     Song data;
     Node* next;
@@ -95,23 +96,27 @@ int main(){
                     cout << "Name:" << it->second.name << endl;
                     cout << "Artist: " << it->second.artist << endl;
                     cout << "Year Released: " << it->second.year << endl;
-
-                    cout << "Did you recently listen to this song? (Y/N): ";
-                    cin >> answer;
-                    if(answer == 'Y' || answer == 'y'){
-                        recentSongs.push(it->second);
-                        cout << "Song added to Recently Listened List" << endl;
-                    }
-                    else if(answer == 'N' || answer == 'n'){
-                        upcomingSongs.push(it->second);
-                        cout << "Song Added To Upcoming Songs" << endl;
-                    }
-                    else{
-                        cout << "Invalid Input!" << endl;
+                }
+                else{
+                    cout << "Invalid ID entered! Song Not Found" << endl;
+                    break;
+                }
+                    
+                cout << "Did you recently listen to this song? (Y/N): ";
+                cin >> answer;
+                if(answer == 'Y' || answer == 'y'){
+                    recentSongs.push(it->second);
+                    cout << "Song added to Recently Listened List" << endl;
+                }
+                else if(answer == 'N' || answer == 'n'){
+                    upcomingSongs.push(it->second);
+                    cout << "Song Added To Upcoming Songs" << endl;
+                }
+                else{
+                    cout << "Invalid Input!" << endl;
                     }
                 }
 
-            }
                 break;
             case(2):{
 
@@ -197,8 +202,29 @@ int main(){
                 }
             }
                 break;
-            case(5):
-                
+            case(5):{
+                if(upcomingSongs.empty()){
+                    cout << "No Upcoming Songs!" << endl;
+                }
+
+                else{
+
+                    cout << "Upcoming Songs: " << endl;
+
+                    queue<Song> temp = upcomingSongs;
+
+                    while(!temp.empty()){
+                        cout << "Song ID: " << temp.front().songID << endl;
+                        cout << "Name: " << temp.front().name << endl;
+                        cout << "Artist: " << temp.front().artist << endl;
+                        cout << "Year Released: " << temp.front().year << endl;
+
+                        cout << "----------------" << endl;
+
+                        temp.pop();
+                    }
+                }
+            }
                 break;
             case(6):{
                 Node* current = head;
