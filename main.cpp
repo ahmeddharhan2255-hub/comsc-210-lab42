@@ -58,7 +58,7 @@ int main(){
         hash_table[s.songID] = s;
     }
 
-    while(CHOICE != 6){
+    while(CHOICE != 7){
         cout << "-----------------" << endl;
         cout << "PlayList Options" << endl;
         cout << "-----------------" << endl;
@@ -68,7 +68,8 @@ int main(){
         cout << "3. View Playlist" << endl;
         cout << "4. View Recently Listened To Songs" << endl;
         cout << "5. View Upcoming Songs" << endl;
-        cout << "6. END" << endl;
+        cout << "6. Play Next Current" << endl;
+        cout << "7. END" << endl;
 
         cout << "Enter Choice: ";
         cin >> CHOICE;
@@ -230,6 +231,18 @@ int main(){
             }
                 break;
             case(6):{
+                if(upcomingSongs.empty()){
+                    cout << "No Upcoming Songs!" << endl;
+                }
+
+                else{
+                    Song currentSong = upcomingSongs.front();
+
+                    cout
+                    }
+                }
+                break;
+            case(7):{
                 Node* current = head;
 
                 while(current != nullptr){
