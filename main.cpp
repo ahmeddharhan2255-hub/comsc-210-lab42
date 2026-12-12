@@ -56,6 +56,14 @@ int main(){
         file >> s.year;
 
         hash_table[s.songID] = s;
+
+        Node* newNode = new Node;
+
+        newNode->data = s;
+        newNode->next = nullptr;
+        newNode->prev = tail;
+
+        
     }
 
     while(CHOICE != 7){
