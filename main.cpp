@@ -1,4 +1,4 @@
-//COMSC-210 | Lab 40 | Ahmad Dharhan
+//COMSC-210 | Lab 42 | Ahmad Dharhan
 
 #include <iostream>
 #include <algorithm>
@@ -238,7 +238,18 @@ int main(){
                 else{
                     Song currentSong = upcomingSongs.front();
 
-                    cout
+                    cout << "Now Playing: " << endl;
+                    cout << "Song ID: " << currentSong.songID << endl;
+                    cout << "Name: " << currentSong.name << endl;
+                    cout << "Artist: " << currentSong.artist << endl;
+                    cout << "Year Released: " << currentSong.year << endl;
+
+                    recentSongs.push(currentSong);
+
+                    upcomingSongs.pop();
+
+                    cout << "Song moved to Recently Listened!" << endl;
+
                     }
                 }
                 break;
