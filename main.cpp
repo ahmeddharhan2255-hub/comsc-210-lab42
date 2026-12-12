@@ -63,7 +63,14 @@ int main(){
         newNode->next = nullptr;
         newNode->prev = tail;
 
-        
+        if(head == nullptr){
+            head = newNode;
+            tail = newNode;
+        }
+        else{
+            tail->next = newNode;
+            tail = newNode;
+        }
     }
 
     while(CHOICE != 7){
@@ -76,7 +83,7 @@ int main(){
         cout << "3. View Playlist" << endl;
         cout << "4. View Recently Listened To Songs" << endl;
         cout << "5. View Upcoming Songs" << endl;
-        cout << "6. Play Next Current" << endl;
+        cout << "6. Play Next Song" << endl;
         cout << "7. END" << endl;
 
         cout << "Enter Choice: ";
@@ -220,7 +227,8 @@ int main(){
                 }
 
                 else{
-
+                    cout << endl;
+                    cout << "------------------" << endl;
                     cout << "Upcoming Songs: " << endl;
 
                     queue<Song> temp = upcomingSongs;
