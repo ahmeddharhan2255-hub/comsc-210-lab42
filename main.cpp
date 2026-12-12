@@ -108,14 +108,15 @@ int main(){
                     recentSongs.push(it->second);
                     cout << "Song added to Recently Listened List" << endl;
                 }
-                else if(answer == 'N' || answer == 'n'){
+
+                cout << "Would you like to add this song to Upcoming List? (Y/N) ";
+                cin >> answer;
+
+                if(answer == 'Y' || answer == 'y'){
                     upcomingSongs.push(it->second);
                     cout << "Song Added To Upcoming Songs" << endl;
                 }
-                else{
-                    cout << "Invalid Input!" << endl;
-                    }
-                }
+            }
 
                 break;
             case(2):{
@@ -134,6 +135,8 @@ int main(){
 
                 cout << "Enter Year Released: ";
                 cin >> newNode->data.year;
+
+                hash_table[newNode->data.songID] = newNode->data;
 
                 newNode->next = nullptr;
                 newNode->prev = tail;
