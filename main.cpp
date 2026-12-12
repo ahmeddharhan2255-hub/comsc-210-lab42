@@ -29,6 +29,7 @@ int main(){
     int CHOICE = 0;
     unordered_map<int, Song> hash_table;
     stack<Song> recentSongs;
+    queue<Song> upcomingSongs;
 
     Node* head = nullptr;
     Node* tail = nullptr;
@@ -149,6 +150,7 @@ int main(){
                 else{
                     Node* current = head;
 
+                    cout << "----------------" << endl;
                     cout << "\nYour Playlist: " << endl;
 
                     while(current != nullptr){
