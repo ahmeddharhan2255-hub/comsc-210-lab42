@@ -1,0 +1,214 @@
+//COMSC-210 | Lab 40 | Ahmad Dharhan
+
+#include <iostream>
+#include <algorithm>
+#include <queue>
+#include <unordered_map>
+#include <fstream>
+#include <stack>
+#include <string>
+
+using namespace std;
+
+//Struct Definition
+struct Song{
+    int songID;
+    string name;
+    string artist;
+    int year;
+};
+
+struct Node{
+    Song data;
+    Node* next;
+    Node* prev;
+};
+
+int main(){
+
+    int CHOICE = 0;
+    unordered_map<int, Song> hash_table;
+    stack<Song> recentSongs;
+
+    Node* head = nullptr;
+    Node* tail = nullptr;
+
+    //File Reading into Hash Table
+    ifstream file("records.txt");
+
+    if(!file.is_open()){
+        cout << "Error! File could not be opened" << endl;
+        return 1;
+    }
+
+    string line;
+    Song s;
+
+    //Using a temp class to read data in hash table
+    while(file >> s.songID){
+        file.ignore();
+
+        getline(file, s.name, ',' );
+        getline(file, s.artist,',');
+
+        file >> s.year;
+
+        hash_table[s.songID] = s;
+    }
+
+    while(CHOICE != 6){
+        cout << "-----------------" << endl;
+        cout << "PlayList Options" << endl;
+        cout << "-----------------" << endl;
+        
+        cout << "1. Look Up Song" << endl;
+        cout << "2. Add Song" << endl;
+        cout << "3. View Playlist" << endl;
+        cout << "4. View Recently Listened To Songs" << endl;
+        cout << "5. View Upcoming Songs" << endl;
+        cout << "6. END" << endl;
+
+        cout << "Enter Choice: ";
+        cin >> CHOICE;
+
+        while(cin.fail()){
+            cin.clear();
+            cin.ignore(1000,'\n');
+
+            cout << "Invalid input: Enter a number! ";
+            cin >> CHOICE;
+        }
+
+        switch(CHOICE){
+            case(1):{
+                int ID;
+                char answer;
+                cout << "Enter Song ID (100-119): ";
+                cin >> ID;
+                cout << endl;
+
+                auto it = hash_table.find(ID);
+
+                if(it != hash_table.end()){
+                    cout << "Song Found!" << endl;
+                    cout << "Name:" << it->second.name << endl;
+                    cout << "Artist: " << it->second.artist << endl;
+                    cout << "Year Released: " << it->second.year << endl;
+
+                    cout << "Did you recently listen to this song? (Y/N): ";
+                    cin >> answer;
+                    if(answer == 'Y' || answer == 'y'){
+                        recentSongs.push(it->second);
+                        cout << "Song added to Recently Listened List" << endl;
+                    }
+                }
+                else{
+                    cout << "Invalid ID entered! Song Not Found!" << endl;
+                }
+            }
+                break;
+            case(2):{
+
+                Node* newNode = new Node;
+
+                cout << "Enter Song ID: ";
+                cin >> newNode->data.songID;
+                cin.ignore();
+
+                cout << "Enter Song Name: ";
+                getline(cin, newNode->data.name);
+
+                cout << "Enter Artist: ";
+                getline(cin, newNode->data.artist);
+
+                cout << "Enter Year Released: ";
+                cin >> newNode->data.year;
+
+                newNode->next = nullptr;
+                newNode->prev = tail;
+
+                if(head == nullptr){
+                    head = newNode;
+                    tail = newNode;
+                }
+                else{
+                    tail->next = newNode;
+                    tail = newNode;
+                }
+
+                cout << "Song successfully added to playlist!" << endl;
+
+            }
+                break;
+
+            case(3):{
+
+                if(head == nullptr){
+                    cout << "Playlist is empty!" << endl;
+                }
+                else{
+                    Node* current = head;
+
+                    cout << "\nYour Playlist: " << endl;
+
+                    while(current != nullptr){
+
+                        cout << "Song ID: " << current->data.songID << endl;
+                        cout << "Name: " << current->data.name << endl;
+                        cout << "Artist: " << current->data.artist << endl;
+                        cout << "Year Released: " << current->data.year << endl;
+
+                        cout << "------------------" << endl;
+
+                        current = current->next;
+
+                    }
+                }
+            }
+                break;
+            case(4):{
+
+                if(recentSongs.empty()){
+                    cout << "No songs recently listened to" << endl;
+                }
+                else{
+
+                    cout << "Recently Listened Songs: " << endl;
+
+                    stack<Song> temp = recentSongs;
+
+                    while(!temp.empty()){
+                        cout << "Song ID: " << temp.top().songID << endl;
+                        cout << "Name: " << temp.top().name << endl;
+                        cout << "Artist: " << temp.top().artist << endl;
+                        cout << "Year Released: " << temp.top().year << endl;
+
+                        cout << "----------------" << endl;
+
+                        temp.pop();
+                    }
+                }
+            }
+                break;
+            case(5):
+                cout << "Coming soon!" << endl;
+                break;
+            case(6):{
+                Node* current = head;
+
+                while(current != nullptr){
+                    Node* nextNode = current->next;
+                    delete current;
+                    current = nextNode;
+                }
+
+                cout << "Exiting playlist" << endl;
+                return 0;
+            }
+            default:
+                cout << "You entered an invalid choice! Try Again" << endl;
+                break;
+        }
+    }
+
+}
