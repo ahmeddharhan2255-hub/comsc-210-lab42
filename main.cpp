@@ -63,7 +63,7 @@ int main(){
         cout << "-----------------" << endl;
         
         cout << "1. Look Up Song" << endl;
-        cout << "2. Add Song" << endl;
+        cout << "2. Add New Song To Playlist" << endl;
         cout << "3. View Playlist" << endl;
         cout << "4. View Recently Listened To Songs" << endl;
         cout << "5. View Upcoming Songs" << endl;
@@ -102,10 +102,15 @@ int main(){
                         recentSongs.push(it->second);
                         cout << "Song added to Recently Listened List" << endl;
                     }
+                    else if(answer == 'N' || answer == 'n'){
+                        upcomingSongs.push(it->second);
+                        cout << "Song Added To Upcoming Songs" << endl;
+                    }
+                    else{
+                        cout << "Invalid Input!" << endl;
+                    }
                 }
-                else{
-                    cout << "Invalid ID entered! Song Not Found!" << endl;
-                }
+
             }
                 break;
             case(2):{
@@ -193,7 +198,7 @@ int main(){
             }
                 break;
             case(5):
-                cout << "Coming soon!" << endl;
+                
                 break;
             case(6):{
                 Node* current = head;
